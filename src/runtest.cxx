@@ -380,7 +380,7 @@ void test_opts_basic(){
   test_opt_18();
 }
 
-void test_opts( CL_Options& opts ){
+void test_opts( const CL_Options& opts ){
   startTestSerie( "we testen nog meer commandline opties." );
   // opts.dump(cerr);
   // cerr << endl;
@@ -430,6 +430,7 @@ void test_trim(){
   assertEqual( "AHA", trim("AHA") );
   assertEqual( "AHA", trim("AHA\r\n") );
   res = trim(val,"a");
+  assertMessage( "A message", res == " aha " );
   assertEqual( res, " aha " );
   res = trim(val,"a ");
   assertEqual( res, "h" );
@@ -1278,15 +1279,15 @@ ADD_FUN_CHECK( int_fun )
 void test_templates(){
 
   struct X {
-    bool string_fun( const std::string& ){
+    static bool string_fun( const std::string& ){
       return true;
     }
   };
   struct Y:X {
-    bool unistring_fun( const icu::UnicodeString& ){
+    static bool unistring_fun( const icu::UnicodeString& ){
       return true;
     }
-    int int_fun( const int& i, int j ){
+    static int int_fun( const int& i, int j ){
       return i+j;
     }
   };
