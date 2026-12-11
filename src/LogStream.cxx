@@ -299,7 +299,7 @@ namespace TiCC {
     }
   }
 
-  Log::~Log(){
+  Log::~Log() noexcept(false){
     /// destroy the Log object
     my_stream->flush();
     my_stream->set_threshold( my_level );
@@ -343,7 +343,7 @@ namespace TiCC {
     }
   }
 
-  Dbg::~Dbg(){
+  Dbg::~Dbg() noexcept(false) {
     /// destroy the Dbg object
     my_stream->flush();
     my_stream->set_threshold( my_level );
@@ -387,7 +387,7 @@ namespace TiCC {
     }
   }
 
-  xDbg::~xDbg(){
+  xDbg::~xDbg() noexcept(false) {
     /// destroy the xDbg object
     my_stream->flush();
     my_stream->set_threshold( my_level );
@@ -431,7 +431,7 @@ namespace TiCC {
     }
   }
 
-  xxDbg::~xxDbg(){
+  xxDbg::~xxDbg() noexcept(false) {
     /// destroy the xxDbg object
     my_stream->flush();
     my_stream->set_threshold( my_level );

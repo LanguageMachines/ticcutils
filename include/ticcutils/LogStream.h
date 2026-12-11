@@ -76,7 +76,7 @@ namespace TiCC {
   public:
     explicit Log( LogStream * );
     explicit Log( LogStream& l );
-    ~Log();
+    ~Log() noexcept(false);
     LogStream& operator *();
   private:
     LogStream *my_stream;
@@ -86,11 +86,11 @@ namespace TiCC {
   };
 
   /// \brief create a debugging LogStream
-  class Dbg{
+  class Dbg {
   public:
     explicit Dbg( LogStream * );
     explicit Dbg( LogStream& l );
-    ~Dbg();
+    ~Dbg() noexcept(false);
     LogStream& operator *();
   private:
     LogStream *my_stream;
@@ -104,7 +104,7 @@ namespace TiCC {
   public:
     explicit xDbg( LogStream * );
     explicit xDbg( LogStream& l );
-    ~xDbg();
+    ~xDbg() noexcept(false);
     LogStream& operator *();
   private:
     LogStream *my_stream;
@@ -118,7 +118,7 @@ namespace TiCC {
   public:
     explicit xxDbg( LogStream * );
     explicit xxDbg( LogStream& l );
-    ~xxDbg();
+    ~xxDbg() noexcept(false);
     LogStream& operator *();
   private:
     LogStream *my_stream;

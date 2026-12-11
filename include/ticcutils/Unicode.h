@@ -119,6 +119,8 @@ namespace TiCC {
     UnicodeString filter( const UnicodeString& );
     UnicodeString get_rules() const;
   private:
+    UniFilter& operator=( const UniFilter& ) = delete;
+    UniFilter( const UniFilter& ) = delete;
     Transliterator *_trans;
   };
 
